@@ -74,5 +74,17 @@
           android:name="com.google.android.gms.ads.APPLICATION_ID"
           android:value="${ADMOB_APP_ID}"
           tools:replace="android:value"/>
+
+      <!--
+        ProxyBillingActivity の NullPointerException クラッシュ修正。
+        PendingIntent が null の場合にクラッシュする既知の不具合を回避するため、
+        アプリ側でライブラリの同名 Activity を上書き宣言する。
+        参照: https://issuetracker.google.com/issues/231701724
+      -->
+      <activity
+          android:name="com.android.billingclient.api.ProxyBillingActivity"
+          android:exported="false"
+          android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+          tools:node="replace" />
     </application>
 </manifest>
